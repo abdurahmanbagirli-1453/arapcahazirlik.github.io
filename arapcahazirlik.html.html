@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>اخْتِبَارُ الصَّرْفِ الْعَرَبِيِّ — الْفِعْلُ الرُّبَاعِيُّ وَصِيغَةُ الْمُبَالَغَةِ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Naskh Arabic & Amiri (خطوط عربية واضحة ومشكولة) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F7F7F2',
+                        cardBg: '#FFFFFF',
+                        forest: {
+                            DEFAULT: '#2B5434',
+                            hover: '#214228',
+                            light: '#E6EFE8',
+                            border: '#C6DACB'
+                        },
+                        infoBg: '#FDF8E7',
+                        infoBorder: '#EFE2B8',
+                        infoText: '#6E5314',
+                        statBox: '#F6F5F0'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Naskh Arabic"', '"Amiri"', 'serif'],
+                        arabic: ['"Noto Naskh Arabic"', '"Amiri"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #F7F7F2;
+            color: #1F2937;
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            line-height: 1.95;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.05;
+        }
+
+        /* انتقالات ناعمة لبطاقات الخيارات متوافقة مع اللمس في الهواتف */
+        .option-card {
+            transition: all 0.18s ease-in-out;
+            touch-action: manipulation;
+        }
+        .option-card:hover:not(.disabled-option) {
+            border-color: #2B5434;
+            background-color: #F4F8F5;
+        }
+        .option-card:active:not(.disabled-option) {
+            transform: scale(0.992);
+        }
+        .option-card.selected {
+            border-color: #2B5434;
+            background-color: #E6EFE8;
+            box-shadow: 0 0 0 1.5px #2B5434;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي الثابت -->
+    <header class="w-full bg-[#F7F7F2]/95 backdrop-blur-sm border-b border-[#E5E5DC] sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#E6EFE8] text-[#2B5434] border border-[#CFE0D3]">
+                    اخْتِبَارُ الصَّرْفِ الْعَرَبِيِّ &bull; الْمُسْتَوَى الْجَامِعِيُّ
+                </span>
+                <h1 class="arabic-text text-lg sm:text-xl font-bold text-[#1F2937] mt-1">
+                    الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ وَمَزِيدُهُ وَصِيغَةُ الْمُبَالَغَةِ
+                </h1>
+            </div>
+
+            <!-- مؤشر التقدم المباشر أثناء الاختبار -->
+            <div id="header-progress-box" class="hidden items-center gap-3 bg-white px-3.5 py-2 rounded-xl border border-[#E5E5DC] shadow-sm">
+                <div class="text-right">
+                    <div id="header-student-name" class="text-xs font-bold text-gray-700 truncate max-w-[150px]">طَالِبٌ جَامِعِيٌّ</div>
+                    <div class="text-xs text-[#2B5434] font-bold">
+                        أُجِيبَ عَنْ: <span id="answered-count">٠</span> / ١٥
+                    </div>
+                </div>
+                <button type="button" onclick="confirmReturnHome()" title="الْعَوْدَةُ إِلَى الصَّفْحَةِ الرَّئِيسَةِ" class="p-2.5 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50 transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيس -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- ==================== الشاشة ١: شاشة البداية ==================== -->
+        <section id="intro-screen" class="animate-fade-in">
+            <div class="bg-white rounded-2xl border border-[#E5E5DC] shadow-sm p-6 sm:p-10 md:p-12">
+                
+                <!-- الأيقونة العلوية -->
+                <div class="flex justify-center mb-5">
+                    <div class="w-16 h-16 rounded-2xl bg-[#E6EFE8] flex items-center justify-center text-[#2B5434] border border-[#CFE0D3]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- العنوان الرئيس والعنوان الفرعي -->
+                <div class="text-center border-b border-[#EFEFE9] pb-7">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-[#F6F5F0] text-[#2B5434] text-xs font-bold border border-[#E5E5DC] mb-3">
+                        بَرْنَامَجُ السَّنَةِ التَّحْضِيرِيَّةِ لِلُّغَةِ الْعَرَبِيَّةِ
+                    </div>
+                    <h2 class="arabic-text text-2xl sm:text-4xl font-bold text-[#143D22] mb-2">
+                        اخْتِبَارُ الصَّرْفِ الْعَرَبِيِّ — الْمُسْتَوَى الْجَامِعِيُّ
+                    </h2>
+                    <p class="arabic-text text-base sm:text-xl text-gray-600 font-semibold">
+                        الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ وَمَزِيدُهُ &bull; صِيغَةُ الْمُبَالَغَةِ
+                    </p>
+                </div>
+
+                <!-- بطاقات المعلومات الثلاث -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 my-7">
+                    <div class="bg-[#F6F5F0] rounded-xl py-4 px-5 text-center border border-[#ECEAE2]">
+                        <div class="text-xs font-semibold text-gray-500 mb-1">عَدَدُ الْأَسْئِلَةِ</div>
+                        <div class="text-lg sm:text-xl font-bold text-gray-900">١٥ سُؤَالًا</div>
+                    </div>
+                    <div class="bg-[#F6F5F0] rounded-xl py-4 px-5 text-center border border-[#ECEAE2]">
+                        <div class="text-xs font-semibold text-gray-500 mb-1">نِظَامُ الْخِيَارَاتِ</div>
+                        <div class="text-lg sm:text-xl font-bold text-gray-900">٥ خِيَارَاتٍ (أ - هـ)</div>
+                    </div>
+                    <div class="bg-[#F6F5F0] rounded-xl py-4 px-5 text-center border border-[#ECEAE2]">
+                        <div class="text-xs font-semibold text-gray-500 mb-1">التَّقْيِيمُ النِّهَائِيُّ</div>
+                        <div class="text-lg sm:text-xl font-bold text-gray-900">١٠٠ دَرَجَةٍ</div>
+                    </div>
+                </div>
+
+                <!-- حقل إدخال اسم الطالب -->
+                <div class="mb-6">
+                    <label for="student-name-input" class="block text-base font-bold text-gray-800 mb-2">
+                        اسْمُ الطَّالِبِ / الطَّالِبَةِ <span class="font-normal text-sm text-gray-500">(اخْتِيَارِيٌّ)</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="student-name-input" 
+                        placeholder="اُكْتُبِ اسْمَكَ الْكَامِلَ هُنَا..." 
+                        class="w-full px-4 py-3.5 rounded-xl border border-gray-300 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#2B5434] focus:ring-2 focus:ring-[#2B5434]/20 transition text-base sm:text-lg"
+                    >
+                </div>
+
+                <!-- صندوق الإرشادات -->
+                <div class="bg-[#FDF8E7] border border-[#EFE2B8] rounded-xl p-4 sm:p-5 mb-7">
+                    <p class="text-sm sm:text-base text-[#6E5314] leading-relaxed">
+                        <strong class="font-bold">إِرْشَادَاتُ الِاخْتِبَارِ:</strong> يَتَكَوَّنُ هَذَا الِاخْتِبَارُ مِنْ خَمْسَةَ عَشَرَ سُؤَالًا صَرْفِيًّا دَقِيقًا، وَلِكُلِّ سُؤَالٍ خَمْسَةُ خِيَارَاتٍ (أ - ب - ج - د - هـ). بَعْدَ الِانْتِهَاءِ مِنَ الْإِجَابَةِ، اضْغَطْ عَلَى زِرِّ <strong class="font-bold">«إِنْهَاءُ الِاخْتِبَارِ وَعَرْضُ النَّتِيجَةِ»</strong> فِي الْأَسْفَلِ لِمَعْرِفَةِ دَرَجَتِكَ وَمُرَاجَعَةِ التَّحْلِيلِ الصَّرْفِيِّ لِكُلِّ سُؤَالٍ.
+                    </p>
+                </div>
+
+                <!-- زر البدء -->
+                <button 
+                    type="button"
+                    onclick="startQuiz()" 
+                    class="w-full bg-[#2B5434] hover:bg-[#214228] active:scale-[0.99] text-white font-bold text-lg py-4 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-3 cursor-pointer"
+                >
+                    <span>ابْدَأِ الِاخْتِبَارَ</span>
+                    <span class="text-xl leading-none">&larr;</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- ==================== الشاشة ٢: شاشة الأسئلة ==================== -->
+        <section id="quiz-screen" class="hidden animate-fade-in">
+            
+            <!-- شريط معلومات الطالب والموضوع -->
+            <div class="bg-white rounded-2xl border border-[#E5E5DC] p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#E6EFE8] text-[#2B5434] flex items-center justify-center font-bold shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500">الطَّالِبُ / الطَّالِبَةُ</div>
+                        <div id="quiz-student-display" class="font-bold text-gray-900 text-base sm:text-lg">طَالِبٌ جَامِعِيٌّ</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3.5 py-1.5 rounded-lg bg-[#F6F5F0] text-xs sm:text-sm font-bold text-[#2B5434] border border-[#E5E5DC]">
+                        الْمَوْضُوعُ: الْفِعْلُ الرُّبَاعِيُّ &bull; صِيغَةُ الْمُبَالَغَةِ
+                    </span>
+                </div>
+            </div>
+
+            <!-- حاوية الأسئلة الخمسة عشر -->
+            <div id="questions-container" class="space-y-6">
+                <!-- تُولَّد الأسئلة هنا عبر الجافاسكربت -->
+            </div>
+
+            <!-- شريط التنبيه عند وجود أسئلة متروكة -->
+            <div id="validation-banner" class="hidden mt-6 bg-[#FDF8E7] border border-[#E6C875] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="text-sm sm:text-base text-[#6E5314]">
+                    <strong class="font-bold">تَنْبِيهٌ:</strong> لَا يَزَالُ هُنَاكَ <span id="unanswered-count-text" class="font-bold underline"></span> لَمْ تُجِبْ عَنْهَا بَعْدُ. هَلْ تُرِيدُ إِنْهَاءَ الِاخْتِبَارِ عَلَى أَيِّ حَالٍ؟
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto justify-end">
+                    <button type="button" onclick="scrollToFirstUnanswered()" class="px-4 py-2.5 rounded-xl bg-white border border-[#D8C282] text-[#6E5314] text-xs sm:text-sm font-bold hover:bg-[#FAF3DC] transition cursor-pointer">
+                        الِانْتِقَالُ إِلَى السُّؤَالِ الْمَتْرُوكِ
+                    </button>
+                    <button type="button" onclick="finishQuiz(true)" class="px-4 py-2.5 rounded-xl bg-[#2B5434] text-white text-xs sm:text-sm font-bold hover:bg-[#214228] transition cursor-pointer">
+                        إِنْهَاءٌ رَغْمَ ذَلِكَ
+                    </button>
+                </div>
+            </div>
+
+            <!-- زر إنهاء الاختبار -->
+            <div class="mt-8 bg-white rounded-2xl border border-[#E5E5DC] p-5 sm:p-6 shadow-sm">
+                <button 
+                    type="button"
+                    onclick="finishQuiz(false)" 
+                    class="w-full bg-[#2B5434] hover:bg-[#214228] active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2.5 cursor-pointer"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>إِنْهَاءُ الِاخْتِبَارِ وَعَرْضُ النَّتِيجَةِ</span>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ==================== الشاشة ٣: شاشة النتيجة والتحليل الصرفي ==================== -->
+        <section id="result-screen" class="hidden animate-fade-in">
+            
+            <!-- بطاقة ملخص النتيجة -->
+            <div class="bg-white rounded-2xl border border-[#E5E5DC] p-6 sm:p-8 mb-8 shadow-sm text-center">
+                <span class="inline-block px-4 py-1 rounded-full text-xs font-bold bg-[#E6EFE8] text-[#2B5434] border border-[#CFE0D3] mb-3">
+                    بِطَاقَةُ نَتِيجَةِ الِاخْتِبَارِ الصَّرْفِيِّ
+                </span>
+                <h2 id="result-student-name" class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">اسْمُ الطَّالِبِ</h2>
+                <p id="result-feedback-text" class="text-base text-gray-600 mb-6">أَحْسَنْتَ! لَقَدْ أَتْمَمْتَ الِاخْتِبَارَ بِنَجَاحٍ.</p>
+
+                <!-- مربعات الإحصاء الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 max-w-2xl mx-auto mb-7">
+                    <div class="bg-[#E6EFE8] border border-[#C6DACB] rounded-xl p-4">
+                        <div class="text-xs font-bold text-[#2B5434] mb-1">الدَّرَجَةُ النِّهَائِيَّةُ</div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-[#143D22]">
+                            <span id="score-value">٠</span> <span class="text-sm font-bold">/ ١٠٠</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#F6F5F0] border border-[#ECEAE2] rounded-xl p-4">
+                        <div class="text-xs font-bold text-gray-500 mb-1">صَحِيحَةٌ</div>
+                        <div id="correct-count" class="text-2xl sm:text-3xl font-bold text-emerald-700">٠</div>
+                    </div>
+                    <div class="bg-[#F6F5F0] border border-[#ECEAE2] rounded-xl p-4">
+                        <div class="text-xs font-bold text-gray-500 mb-1">خَاطِئَةٌ</div>
+                        <div id="wrong-count" class="text-2xl sm:text-3xl font-bold text-red-600">٠</div>
+                    </div>
+                    <div class="bg-[#F6F5F0] border border-[#ECEAE2] rounded-xl p-4">
+                        <div class="text-xs font-bold text-gray-500 mb-1">مَتْرُوكَةٌ</div>
+                        <div id="blank-count" class="text-2xl sm:text-3xl font-bold text-gray-600">٠</div>
+                    </div>
+                </div>
+
+                <button 
+                    type="button"
+                    onclick="resetQuiz()" 
+                    class="inline-flex items-center justify-center gap-2 bg-[#2B5434] hover:bg-[#214228] text-white font-bold text-base py-3.5 px-7 rounded-xl transition cursor-pointer"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>إِعَادَةُ الِاخْتِبَارِ</span>
+                </button>
+            </div>
+
+            <!-- عنوان قسم المراجعة والتحليل الصرفي -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                <h3 class="text-lg sm:text-xl font-bold text-gray-900">مُرَاجَعَةُ الْإِجَابَاتِ وَالتَّحْلِيلُ الصَّرْفِيُّ</h3>
+                <span class="text-xs sm:text-sm font-semibold text-gray-500">تَحْلِيلٌ شَامِلٌ لِخَمْسَةَ عَشَرَ سُؤَالًا</span>
+            </div>
+
+            <!-- قائمة الأسئلة المحلولة -->
+            <div id="review-container" class="space-y-6">
+                <!-- تُولَّد بطاقات التحليل الصرفي هنا -->
+            </div>
+
+            <!-- زر إعادة الاختبار في الأسفل -->
+            <div class="mt-8 text-center">
+                <button 
+                    type="button"
+                    onclick="resetQuiz()" 
+                    class="w-full sm:w-auto bg-[#2B5434] hover:bg-[#214228] text-white font-bold text-base sm:text-lg py-3.5 px-8 rounded-xl shadow-sm transition cursor-pointer"
+                >
+                    إِعَادَةُ الِاخْتِبَارِ
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- نافذة التأكيد المخصصة للعودة إلى البداية -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-black/45 backdrop-blur-[1px] z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-[#E5E5DC] max-w-md w-full p-6 shadow-xl animate-fade-in">
+            <h4 class="text-lg font-bold text-gray-900 mb-2">هَلْ تُرِيدُ الْعَوْدَةَ إِلَى الصَّفْحَةِ الرَّئِيسَةِ؟</h4>
+            <p class="text-sm sm:text-base text-gray-600 mb-6">سَيَتِمُّ مَحْوُ جَمِيعِ الْإِجَابَاتِ الَّتِي اخْتَرْتَهَا حَتَّى الْآنَ. هَلْ أَنْتَ مُتَأَكِّدٌ؟</p>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-sm font-bold hover:bg-gray-50 transition cursor-pointer">
+                    إِلْغَاءٌ
+                </button>
+                <button type="button" onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-[#2B5434] text-white text-sm font-bold hover:bg-[#214228] transition cursor-pointer">
+                    نَعَمْ، عُدْ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة تحويل الأرقام الإنجليزية إلى أرقام عربية مشرقية للعرض المتناسق
+        function toArabicDigits(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).replace(/\d/g, d => arabicDigits[Number(d)]);
+        }
+
+        // =========================================================================
+        // ١٥ سُؤَالًا صَرْفِيًّا مَشْكُولًا بِالْحَرَكَاتِ الْكَامِلَةِ (خَمْسَةُ خِيَارَاتٍ لِكُلِّ سُؤَالٍ)
+        // الْأَسْئِلَةُ (١ - ٨): الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ وَمَزِيدُهُ
+        // الْأَسْئِلَةُ (٩ - ١٥): صِيغَةُ الْمُبَالَغَةِ
+        // =========================================================================
+        const quizData = [
+            // --- الْقِسْمُ الْأَوَّلُ: الْفِعْلُ الرُّبَاعِيُّ الْمُجَرَّدُ وَمَزِيدُهُ (٨ أَسْئِلَةٍ) ---
+            {
+                id: 1,
+                instruction: "عَيِّنِ الْفِعْلَ الرُّبَاعِيَّ الْمُجَرَّدَ الَّذِي جَمِيعُ حُرُوفِهِ أَصْلِيَّةٌ مِمَّا يَأْتِي:",
+                questionArabic: "أَيٌّ مِنَ الْأَفْعَالِ التَّالِيَةِ يُعَدُّ فِعْلًا رُبَاعِيًّا مُجَرَّدًا عَلَى وَزْنِ «فَعْلَلَ»؟",
+                options: [
+                    { label: "أ", text: "أَكْرَمَ" },
+                    { label: "ب", text: "قَاتَلَ" },
+                    { label: "ج", text: "بَعْثَرَ" },
+                    { label: "د", text: "عَلَّمَ" },
+                    { label: "هـ", text: "انْكَسَرَ" }
+                ],
+                correctIndex: 2, // ج: بَعْثَرَ
+                explanation: "الْفِعْلُ <strong>«بَعْثَرَ»</strong> فِعْلٌ رُبَاعِيٌّ مُجَرَّدٌ عَلَى وَزْنِ <strong>«فَعْلَلَ»</strong>؛ لِأَنَّ حُرُوفَهُ الْأَرْبَعَةَ (الْبَاءَ وَالْعَيْنَ وَالثَّاءَ وَالرَّاءَ) كُلَّهَا أَصْلِيَّةٌ لَا يَسْقُطُ مِنْهَا حَرْفٌ فِي التَّصْرِيفِ. أَمَّا <em>«أَكْرَمَ»</em> وَ<em>«قَاتَلَ»</em> وَ<em>«عَلَّمَ»</em> فَهِيَ أَفْعَالٌ ثُلَاثِيَّةٌ مَزِيدَةٌ بِحَرْفٍ وَاحِدٍ، وَ<em>«انْكَسَرَ»</em> ثُلَاثِيٌّ مَزِيدٌ بِحَرْفَيْنِ."
+            },
+            {
+                id: 2,
+                instruction: "حَدِّدِ الْبَابَ الصَّرْفِيَّ وَالْمَعْنَى الْمُسْتَفَادَ مِنَ الزِّيَادَةِ فِي الْفِعْلِ «تَدَحْرَجَ»:",
+                questionArabic: "نَقُولُ: «دَحْرَجْتُ الْحَجَرَ فَتَدَحْرَجَ». مَا نَوْعُ الْفِعْلِ «تَدَحْرَجَ» وَمَا الْمَعْنَى الَّذِي أَفَادَتْهُ الزِّيَادَةُ فِيهِ؟",
+                options: [
+                    { label: "أ", text: "رُبَاعِيٌّ مَزِيدٌ بِحَرْفٍ عَلَى وَزْنِ «تَفَعْلَلَ»، وَأَفَادَ الْمُطَاوَعَةَ" },
+                    { label: "ب", text: "ثُلَاثِيٌّ مَزِيدٌ بِحَرْفَيْنِ عَلَى وَزْنِ «تَفَعَّلَ»، وَأَفَادَ التَّكَلُّفَ" },
+                    { label: "ج", text: "رُبَاعِيٌّ مَزِيدٌ بِحَرْفَيْنِ عَلَى وَزْنِ «افْعَلَلَّ»، وَأَفَادَ الْمُبَالَغَةَ" },
+                    { label: "د", text: "رُبَاعِيٌّ مُجَرَّدٌ عَلَى وَزْنِ «فَعْلَلَ»، وَأَفَادَ التَّعْدِيَةَ" },
+                    { label: "هـ", text: "ثُلَاثِيٌّ مَزِيدٌ بِحَرْفٍ عَلَى وَزْنِ «فَاعَلَ»، وَأَفَادَ الْمُشَارَكَةَ" }
+                ],
+                correctIndex: 0, // أ
+                explanation: "أَصْلُ الْفِعْلِ هُوَ الرُّبَاعِيُّ الْمُجَرَّدُ <strong>«دَحْرَجَ»</strong> (فَعْلَلَ)، فَزِيدَتْ فِي أَوَّلِهِ التَّاءُ فَصَارَ <strong>«تَدَحْرَجَ»</strong> عَلَى وَزْنِ <strong>«تَفَعْلَلَ»</strong>، فَهُوَ رُبَاعِيٌّ مَزِيدٌ بِحَرْفٍ وَاحِدٍ، وَالْمَعْنَى الْغَالِبُ لِهَذَا الْبَابِ هُوَ <strong>الْمُطَاوَعَةُ</strong> (أَيْ قَبُولُ أَثَرِ الْفِعْلِ وَتَحَوُّلُهُ مِنْ مُتَعَدٍّ إِلَى لَازِمٍ)."
+            },
+            {
+                id: 3,
+                instruction: "عَيِّنِ الْمَصْدَرَ الْقِيَاسِيَّ لِلْفِعْلِ الرُّبَاعِيِّ الْمُجَرَّدِ الْمُضَعَّفِ فِي الْآيَةِ الْكَرِيمَةِ:",
+                questionArabic: "قَالَ تَعَالَى: ﴿إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا﴾. مَا الْوَزْنَانِ الْقِيَاسِيَّانِ لِمَصْدَرِ الْفِعْلِ «زَلْزَلَ»؟",
+                options: [
+                    { label: "أ", text: "تَفْعِيلٌ وَتَفْعِلَةٌ" },
+                    { label: "ب", text: "إِفْعَالٌ وَاسْتِفْعَالٌ" },
+                    { label: "ج", text: "فَعْلَلَةٌ وَفِعْلَالٌ" },
+                    { label: "د", text: "تَفَعْلُلٌ وَافْعِنْلَالٌ" },
+                    { label: "هـ", text: "مُفَاعَلَةٌ وَفِعَالٌ" }
+                ],
+                correctIndex: 2, // ج: فَعْلَلَةٌ وَفِعْلَالٌ
+                explanation: "يَأْتِي مَصْدَرُ الْفِعْلِ الرُّبَاعِيِّ الْمُجَرَّدِ <strong>«فَعْلَلَ»</strong> قِيَاسًا عَلَى وَزْنِ <strong>«فَعْلَلَةٍ»</strong> (مِثْلُ: <em>زَلْزَلَةٍ، وَسْوَسَةٍ، دَحْرَجَةٍ</em>)، فَإِنْ كَانَ مُضَعَّفًا رُبَاعِيًّا (أَيْ فَاؤُهُ وَلَامُهُ الْأُولَى مِنْ جِنْسٍ، وَعَيْنُهُ وَلَامُهُ الثَّانِيَةُ مِنْ جِنْسٍ كَـ <em>زَلْزَلَ</em> وَ<em>وَسْوَسَ</em>) جَازَ فِيهِ أَيْضًا وَزْنُ <strong>«فِعْلَالٍ»</strong> بِكَسْرِ الْفَاءِ (مِثْلُ: <em>زِلْزَالٍ، وَسْوَاسٍ</em>)."
+            },
+            {
+                id: 4,
+                instruction: "حَدِّدِ الْحُرُوفَ الْأَصْلِيَّةَ وَالْحُرُوفَ الزَّائِدَةَ فِي الْفِعْلِ «تَقْشَعِرُّ»:",
+                questionArabic: "قَالَ تَعَالَى: ﴿تَقْشَعِرُّ مِنْهُ جُلُودُ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ﴾. مَا مَاضِي «تَقْشَعِرُّ» وَمَا حُرُوفُهُ الْأَصْلِيَّةُ وَالزَّائِدَةُ؟",
+                options: [
+                    { label: "أ", text: "مَاضِيهِ «اقْشَعَرَّ»، أُصُولُهُ (ق ش ع ر)، وَزِيدَتْ فِيهِ الْهَمْزَةُ وَالرَّاءُ الثَّانِيَةُ (افْعَلَلَّ)" },
+                    { label: "ب", text: "مَاضِيهِ «تَقَشْعَرَ»، أُصُولُهُ (ق ش ع ر)، وَزِيدَتْ فِيهِ التَّاءُ فَقَطْ (تَفَعْلَلَ)" },
+                    { label: "ج", text: "مَاضِيهِ «اقْشَعَرَّ»، أُصُولُهُ (ق ش ع)، وَزِيدَتْ فِيهِ الْهَمْزَةُ وَالرَّاءَانِ (افْعَلَّ)" },
+                    { label: "د", text: "مَاضِيهِ «قَشْعَرَ»، وَهُوَ رُبَاعِيٌّ مُجَرَّدٌ لَا زِيَادَةَ فِيهِ (فَعْلَلَ)" },
+                    { label: "هـ", text: "مَاضِيهِ «انْقَشَعَرَ»، أُصُولُهُ (ش ع ر)، وَزِيدَتْ فِيهِ الْهَمْزَةُ وَالنُّونُ وَالْقَافُ" }
+                ],
+                correctIndex: 0, // أ
+                explanation: "الْفِعْلُ <strong>«تَقْشَعِرُّ»</strong> مُضَارِعٌ مَاضِيهِ <strong>«اقْشَعَرَّ»</strong> عَلَى وَزْنِ <strong>«افْعَلَلَّ»</strong>، فَهُوَ رُبَاعِيٌّ مَزِيدٌ بِحَرْفَيْنِ؛ حُرُوفُهُ الْأَرْبَعَةُ الْأَصْلِيَّةُ هِيَ <strong>(الْقَافُ وَالشِّينُ وَالْعَيْنُ وَالرَّاءُ)</strong> مِنْ جَذْرِ «قَشْعَرَ»، وَزِيدَتْ عَلَيْهَا <strong>هَمْزَةُ الْوَصْلِ</strong> فِي الْأَوَّلِ <strong>وَتَضْعِيفُ اللَّامِ الثَّانِيَةِ</strong> (الرَّاءُ) فِي الْآخِرِ لِإِفَادَةِ الْمُبَالَغَةِ فِي حُصُولِ الْفِعْلِ."
+            },
+            {
+                id: 5,
+                instruction: "عَيِّنِ الْمَصْدَرَ الصَّحِيحَ لِلْفِعْلِ الرُّبَاعِيِّ الْمَزِيدِ بِحَرْفَيْنِ «اطْمَأَنَّ»:",
+                questionArabic: "مَا الْوَزْنُ الصَّحِيحُ لِمَصْدَرِ الْفِعْلِ «اطْمَأَنَّ» (عَلَى وَزْنِ افْعَلَلَّ)؟",
+                options: [
+                    { label: "أ", text: "طَمْأَنَةٌ عَلَى وَزْنِ فَعْلَلَةٍ" },
+                    { label: "ب", text: "تَطَمْؤُنٌ عَلَى وَزْنِ تَفَعْلُلٍ" },
+                    { label: "ج", text: "اطْمِئْنَانٌ عَلَى وَزْنِ افْعِلَّالٍ" },
+                    { label: "د", text: "اطْمِنْآنٌ عَلَى وَزْنِ افْعِنْلَالٍ" },
+                    { label: "هـ", text: "إِطْمَانٌ عَلَى وَزْنِ إِفْعَالٍ" }
+                ],
+                correctIndex: 2, // ج: اطْمِئْنَانٌ عَلَى وَزْنِ افْعِلَّالٍ
+                explanation: "الْفِعْلُ <strong>«اطْمَأَنَّ»</strong> عَلَى وَزْنِ <strong>«افْعَلَلَّ»</strong> (أُصُولُهُ: ط م أ ن، وَزِيدَتْ فِيهِ الْهَمْزَةُ وَالنُّونُ الثَّانِيَةُ)، وَمَصْدَرُ هَذَا الْبَابِ يَأْتِي قِيَاسًا عَلَى وَزْنِ <strong>«افْعِلَّالٍ»</strong> بِكَسْرِ الثَّالِثِ وَزِيَادَةِ أَلِفٍ قَبْلَ الْآخِرِ، فَيُقَالُ: <strong>«اطْمِئْنَانٌ»</strong> (وَكَذَلِكَ: <em>اقْشِعْرَارٌ، اشْمِئْزَازٌ</em>). أَمَّا <em>«طَمْأَنَةٌ»</em> فَهُوَ مَصْدَرُ الْمُجَرَّدِ «طَمْأَنَ»."
+            },
+            {
+                id: 6,
+                instruction: "حَدِّدِ الْبَابَ الصَّرْفِيَّ لِلْفِعْلِ «احْرَنْجَمَ» فِي الْعِبَارَةِ التَّالِيَةِ:",
+                questionArabic: "نَقُولُ: «احْرَنْجَمَتِ الْإِبِلُ عِنْدَ الْمَاءِ» أَيِ اجْتَمَعَتْ وَازْدَحَمَتْ. مَا وَزْنُ «احْرَنْجَمَ» وَمَا مَصْدَرُهُ؟",
+                options: [
+                    { label: "أ", text: "وَزْنُهُ «افْعَنْلَلَ» (مَزِيدٌ بِحَرْفَيْنِ)، وَمَصْدَرُهُ «احْرِنْجَامٌ» عَلَى وَزْنِ «افْعِنْلَالٍ»" },
+                    { label: "ب", text: "وَزْنُهُ «افْتَعَلَ» (مَزِيدٌ بِحَرْفَيْنِ)، وَمَصْدَرُهُ «احْتِرَامٌ» عَلَى وَزْنِ «افْتِعَالٍ»" },
+                    { label: "ج", text: "وَزْنُهُ «انْفَعَلَ» (مَزِيدٌ بِحَرْفَيْنِ)، وَمَصْدَرُهُ «انْحِرَامٌ» عَلَى وَزْنِ «انْفِعَالٍ»" },
+                    { label: "د", text: "وَزْنُهُ «تَفَعْلَلَ» (مَزِيدٌ بِحَرْفٍ)، وَمَصْدَرُهُ «تَحَرْجُمٌ» عَلَى وَزْنِ «تَفَعْلُلٍ»" },
+                    { label: "هـ", text: "وَزْنُهُ «فَعْلَلَ» (رُبَاعِيٌّ مُجَرَّدٌ)، وَمَصْدَرُهُ «حَرْجَمَةٌ» عَلَى وَزْنِ «فَعْلَلَةٍ»" }
+                ],
+                correctIndex: 0, // أ
+                explanation: "أَصْلُ الْفِعْلِ هُوَ الرُّبَاعِيُّ الْمُجَرَّدُ <strong>«حَرْجَمَ»</strong> (فَعْلَلَ)، فَزِيدَتْ فِي أَوَّلِهِ الْهَمْزَةُ، وَبَيْنَ عَيْنِهِ وَلَامِهِ الْأُولَى النُّونُ فَصَارَ <strong>«احْرَنْجَمَ»</strong> عَلَى وَزْنِ <strong>«افْعَنْلَلَ»</strong>، فَهُوَ رُبَاعِيٌّ مَزِيدٌ بِحَرْفَيْنِ، وَمَصْدَرُهُ الْقِيَاسِيُّ <strong>«احْرِنْجَامٌ»</strong> عَلَى وَزْنِ <strong>«افْعِنْلَالٍ»</strong>."
+            },
+            {
+                id: 7,
+                instruction: "عَيِّنِ الْمَصْدَرَ الْقِيَاسِيَّ لِلْفِعْلِ «تَبَعْثَرَ» وَقَارِنْهُ بِمَصْدَرِ الْمُجَرَّدِ «بَعْثَرَ»:",
+                questionArabic: "إِذَا كَانَ مَصْدَرُ «بَعْثَرَ» هُوَ «بَعْثَرَةً»، فَمَا الْمَصْدَرُ الْقِيَاسِيُّ لِلْفِعْلِ «تَبَعْثَرَ»؟",
+                options: [
+                    { label: "أ", text: "تَبَعْثِيرٌ عَلَى وَزْنِ تَفْعِيلٍ" },
+                    { label: "ب", text: "تَبَعْثُرٌ عَلَى وَزْنِ تَفَعْلُلٍ" },
+                    { label: "ج", text: "ابْعِنْثَارٌ عَلَى وَزْنِ افْعِنْلَالٍ" },
+                    { label: "د", text: "بِعْثَارٌ عَلَى وَزْنِ فِعْلَالٍ" },
+                    { label: "هـ", text: "انْبِعَاثٌ عَلَى وَزْنِ انْفِعَالٍ" }
+                ],
+                correctIndex: 1, // ب: تَبَعْثُرٌ عَلَى وَزْنِ تَفَعْلُلٍ
+                explanation: "الْفِعْلُ <strong>«تَبَعْثَرَ»</strong> رُبَاعِيٌّ مَزِيدٌ بِحَرْفٍ وَاحِدٍ عَلَى وَزْنِ <strong>«تَفَعْلَلَ»</strong> (مَبْدُوءٌ بِتَاءٍ زَائِدَةٍ)، وَكُلُّ فِعْلٍ مَاضٍ مَبْدُوءٍ بِتَاءٍ زَائِدَةٍ يَأْتِي مَصْدَرُهُ عَلَى وَزْنِ مَاضِيهِ مَعَ ضَمِّ مَا قَبْلَ الْآخِرِ، فَيَكُونُ مَصْدَرُهُ: <strong>«تَبَعْثُرٌ»</strong> عَلَى وَزْنِ <strong>«تَفَعْلُلٍ»</strong> (مِثْلُ: <em>تَدَحْرُجٌ، تَزَلْزُلٌ، تَبَلْبُلٌ</em>)."
+            },
+            {
+                id: 8,
+                instruction: "مَيِّزِ الْفِعْلَ الرُّبَاعِيَّ الْمَزِيدَ مِنَ الْأَفْعَالِ الثُّلَاثِيَّةِ الْمَزِيدَةِ فِي الْقَائِمَةِ التَّالِيَةِ:",
+                questionArabic: "أَيُّ فِعْلٍ مِنَ الْأَفْعَالِ الْآتِيَةِ يَنْتَمِي إِلَى بَابِ «الْفِعْلِ الرُّبَاعِيِّ الْمَزِيدِ» وَلَيْسَ ثُلَاثِيًّا مَزِيدًا؟",
+                options: [
+                    { label: "أ", text: "تَعَلَّمَ" },
+                    { label: "ب", text: "اقْشَعَرَّ" },
+                    { label: "ج", text: "اسْتَغْفَرَ" },
+                    { label: "د", text: "تَقَاتَلَ" },
+                    { label: "هـ", text: "احْمَرَّ" }
+                ],
+                correctIndex: 1, // ب: اقْشَعَرَّ
+                explanation: "الْفِعْلُ <strong>«اقْشَعَرَّ»</strong> جَذْرُهُ رُبَاعِيٌّ (ق ش ع ر) وَزِيدَ فِيهِ حَرْفَانِ فَوَزْنُهُ <strong>«افْعَلَلَّ»</strong>. أَمَّا بَقِيَّةُ الْخِيَارَاتِ فَجُذُورُهَا ثُلَاثِيَّةٌ: <em>«تَعَلَّمَ»</em> (ع ل م - تَفَعَّلَ)، <em>«اسْتَغْفَرَ»</em> (غ ف ر - اسْتَفْعَلَ)، <em>«تَقَاتَلَ»</em> (ق ت ل - تَفَاعَلَ)، وَ<em>«احْمَرَّ»</em> (ح م ر - افْعَلَّ)."
+            },
+
+            // --- الْقِسْمُ الثَّانِي: صِيغَةُ الْمُبَالَغَةِ (٧ أَسْئِلَةٍ) ---
+            {
+                id: 9,
+                instruction: "حَدِّدِ الْقَاعِدَةَ الصَّرْفِيَّةَ لِاشْتِقَاقِ «صِيغَةِ الْمُبَالَغَةِ» وَدَلَالَتِهَا:",
+                questionArabic: "مِمَّ تُشْتَقُّ «صِيغَةُ الْمُبَالَغَةِ» غَالِبًا، وَمَا الْفَرْقُ الدَّلَالِيُّ بَيْنَهَا وَبَيْنَ «اسْمِ الْفَاعِلِ»؟",
+                options: [
+                    { label: "أ", text: "تُشْتَقُّ غَالِبًا مِنَ الْفِعْلِ الثُّلَاثِيِّ الْمُتَعَدِّي لِلدَّلَالَةِ عَلَى كَثْرَةِ وُقُوعِ الْفِعْلِ وَالْمُبَالَغَةِ فِيهِ" },
+                    { label: "ب", text: "تُشْتَقُّ مِنَ الْفِعْلِ الْمَبْنِيِّ لِلْمَجْهُولِ لِلدَّلَالَةِ عَلَى مَنْ وَقَعَ عَلَيْهِ الْفِعْلُ" },
+                    { label: "ج", text: "تُشْتَقُّ مِنَ الْأَفْعَالِ النَّاقِصَةِ لِلدَّلَالَةِ عَلَى زَمَانِ الْفِعْلِ أَوْ مَكَانِهِ" },
+                    { label: "د", text: "تُشْتَقُّ مِنَ الْجَوَامِدِ لِلدَّلَالَةِ عَلَى التَّفْضِيلِ بَيْنَ شَيْئَيْنِ" },
+                    { label: "هـ", text: "تُشْتَقُّ مِنَ الرُّبَاعِيِّ الْمَزِيدِ فَقَطْ لِلدَّلَالَةِ عَلَى الصِّفَةِ الثَّابِتَةِ الدَّائِمَةِ" }
+                ],
+                correctIndex: 0, // أ
+                explanation: "<strong>صِيغَةُ الْمُبَالَغَةِ</strong> هِيَ اسْمٌ مُشْتَقٌّ يَدُلُّ عَلَى مَنْ قَامَ بِالْفِعْلِ مَعَ إِفَادَةِ <strong>الْكَثْرَةِ وَالْمُبَالَغَةِ وَالتَّكْرَارِ</strong> (نَحْوَ: <em>غَفَّارٌ</em> أَيْ كَثِيرُ الْمَغْفِرَةِ، بِخِلَافِ اسْمِ الْفَاعِلِ <em>غَافِرٌ</em> الَّذِي يَدُلُّ عَلَى مُطْلَقِ الْفِعْلِ)، وَتُشْتَقُّ غَالِبًا مِنَ <strong>الْفِعْلِ الثُّلَاثِيِّ الْمُتَعَدِّي</strong>، وَنَدَرَ اشْتِقَاقُهَا مِنَ اللَّازِمِ أَوْ غَيْرِ الثُّلَاثِيِّ."
+            },
+            {
+                id: 10,
+                instruction: "عَيِّنْ صِيغَتَيِ الْمُبَالَغَةِ وَوَزْنَهُمَا فِي الْآيَةِ الْكَرِيمَةِ التَّالِيَةِ:",
+                questionArabic: "قَالَ تَعَالَى: ﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾، وَقَالَ تَعَالَى: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِلْعَبِيدِ﴾. مَا وَزْنُ صِيغَةِ الْمُبَالَغَةِ فِي الْآيَتَيْنِ؟",
+                options: [
+                    { label: "أ", text: "مِفْعَالٌ" },
+                    { label: "ب", text: "فَعَّالٌ" },
+                    { label: "ج", text: "فَعُولٌ" },
+                    { label: "د", text: "فَعِيلٌ" },
+                    { label: "هـ", text: "فَعِلٌ" }
+                ],
+                correctIndex: 1, // ب: فَعَّالٌ
+                explanation: "كَلِمَةُ <strong>«التَّوَّابِينَ»</strong> (مُفْرَدُهَا: <em>تَوَّابٌ</em> مِنَ الْفِعْلِ تَابَ) وَكَلِمَةُ <strong>«ظَلَّامٍ»</strong> (مِنَ الْفِعْلِ ظَلَمَ) كِلْتَاهُمَا صِيغَةُ مُبَالَغَةٍ قِيَاسِيَّةٌ عَلَى وَزْنِ <strong>«فَعَّالٍ»</strong>. أَمَّا <em>«الْمُتَطَهِّرِينَ»</em> فَهُوَ اسْمُ فَاعِلٍ مِنْ غَيْرِ الثُّلَاثِيِّ (تَطَهَّرَ)."
+            },
+            {
+                id: 11,
+                instruction: "حَدِّدْ صِيغَةَ الْمُبَالَغَةِ الَّتِي جَاءَتْ عَلَى وَزْنِ «مِفْعَالٍ» فِي الْآيَةِ الْكَرِيمَةِ:",
+                questionArabic: "قَالَ تَعَالَى: ﴿وَأَرْسَلْنَا السَّمَاءَ عَلَيْهِمْ مِدْرَارًا﴾. مَا وَزْنُ كَلِمَةِ «مِدْرَارًا» وَمَا فِعْلُهَا؟",
+                options: [
+                    { label: "أ", text: "وَزْنُهَا «مِفْعَالٌ» مِنَ الْفِعْلِ «دَرَّ» بِمَعْنَى كَثِيرِ الدَّرِّ وَالْغَزَارَةِ" },
+                    { label: "ب", text: "وَزْنُهَا «مَفْعُولٌ» مِنَ الْفِعْلِ «دَرَى» بِمَعْنَى الْمَعْلُومِ" },
+                    { label: "ج", text: "وَزْنُهَا «فِعْلَالٌ» مِنَ الْفِعْلِ «دَرْدَرَ» بِمَعْنَى التَّتَابُعِ" },
+                    { label: "د", text: "وَزْنُهَا «مُفْعِلٌ» مِنَ الْفِعْلِ «أَدَرَّ» بِمَعْنَى الْمُعْطِي" },
+                    { label: "هـ", text: "وَزْنُهَا «فَعَّالٌ» مِنَ الْفِعْلِ «دَارَ» بِمَعْنَى كَثِيرِ الدَّوَرَانِ" }
+                ],
+                correctIndex: 0, // أ
+                explanation: "كَلِمَةُ <strong>«مِدْرَارًا»</strong> فِي سُورَةِ الْأَنْعَامِ (الْآيَةُ ٦) صِيغَةُ مُبَالَغَةٍ قِيَاسِيَّةٌ عَلَى وَزْنِ <strong>«مِفْعَالٍ»</strong> مِنَ الْفِعْلِ الثُّلَاثِيِّ <strong>«دَرَّ»</strong>، وَتَدُلُّ عَلَى كَثْرَةِ الْمَطَرِ وَغَزَارَتِهِ وَتَتَابُعِهِ (مِثْلُ: <em>مِعْطَاءٍ، مِقْدَامٍ، مِهْذَارٍ</em>)."
+            },
+            {
+                id: 12,
+                instruction: "عَيِّنِ الْآيَةَ الَّتِي تَشْتَمِلُ عَلَى صِيغَةِ مُبَالَغَةٍ عَلَى وَزْنِ «فَعُولٍ»:",
+                questionArabic: "أَيُّ آيَةٍ مِنَ الْآيَاتِ الْكَرِيمَةِ التَّالِيَةِ تَحْتَوِي عَلَى صِيغَةِ مُبَالَغَةٍ عَلَى وَزْنِ «فَعُولٍ»؟",
+                options: [
+                    { label: "أ", text: "﴿إِنَّ الْإِنْسَانَ خُلِقَ هَلُوعًا﴾" },
+                    { label: "ب", text: "﴿إِنَّ اللَّهَ سَمِيعٌ بَصِيرٌ﴾" },
+                    { label: "ج", text: "﴿بَلْ هُمْ قَوْمٌ خَصِمُونَ﴾" },
+                    { label: "د", text: "﴿وَكُلَّ شَيْءٍ فَصَّلْنَاهُ تَفْصِيلًا﴾" },
+                    { label: "هـ", text: "﴿وَاللَّهُ عَلِيمٌ حَكِيمٌ﴾" }
+                ],
+                correctIndex: 0, // أ: ﴿إِنَّ الْإِنْسَانَ خُلِقَ هَلُوعًا﴾
+                explanation: "فِي قَوْلِهِ تَعَالَى: ﴿إِنَّ الْإِنْسَانَ خُلِقَ <strong>هَلُوعًا</strong>﴾ (الْمَعَارِجُ: ١٩)، جَاءَتْ كَلِمَةُ <strong>«هَلُوعًا»</strong> عَلَى وَزْنِ <strong>«فَعُولٍ»</strong> (أَيْ كَثِيرَ الْهَلَعِ وَالْجَزَعِ)، وَهُوَ أَحَدُ الْأَوْزَانِ الْقِيَاسِيَّةِ الْخَمْسَةِ لِصِيغَةِ الْمُبَالَغَةِ (مِثْلُ: <em>غَفُورٍ، شَكُورٍ، صَبُورٍ، كَذُوبٍ</em>). أَمَّا <em>سَمِيعٌ وَبَصِيرٌ وَعَلِيمٌ</em> فَعَلَى وَزْنِ «فَعِيلٍ»، وَ<em>خَصِمُونَ</em> مُفْرَدُهَا «خَصِمٌ» عَلَى وَزْنِ «فَعِلٍ»."
+            },
+            {
+                id: 13,
+                instruction: "حَدِّدْ صِيغَةَ الْمُبَالَغَةِ وَوَزْنَهَا فِي الْمَثَلِ الْعَرَبِيِّ التَّالِي:",
+                questionArabic: "مِنْ أَمْثَالِ الْعَرَبِ: «لَا يَغُرَّنَّكَ صَبْرُ الْحَلِيمِ، فَإِنَّ الْعَاقِلَ حَذِرٌ مِنْ مَكَائِدِ الْأَعْدَاءِ». مَا صِيغَةُ الْمُبَالَغَةِ الَّتِي جَاءَتْ عَلَى وَزْنِ «فَعِلٍ»؟",
+                options: [
+                    { label: "أ", text: "حَذِرٌ" },
+                    { label: "ب", text: "الْحَلِيمِ" },
+                    { label: "ج", text: "الْعَاقِلَ" },
+                    { label: "د", text: "صَبْرُ" },
+                    { label: "هـ", text: "مَكَائِدِ" }
+                ],
+                correctIndex: 0, // أ: حَذِرٌ
+                explanation: "كَلِمَةُ <strong>«حَذِرٌ»</strong> (بِفَتْحِ الْحَاءِ وَكَسْرِ الذَّالِ) صِيغَةُ مُبَالَغَةٍ قِيَاسِيَّةٌ عَلَى وَزْنِ <strong>«فَعِلٍ»</strong> مِنَ الْفِعْلِ «حَذِرَ»، وَتَدُلُّ عَلَى شِدَّةِ الْحَذَرِ وَالِاحْتِيَاطِ (مِثْلُ: <em>يَقِظٌ، فَطِنٌ، خَصِمٌ</em>). أَمَّا <em>«الْعَاقِلَ»</em> فَاسْمُ فَاعِلٍ عَلَى وَزْنِ «فَاعِلٍ»، وَ<em>«الْحَلِيمِ»</em> صِفَةٌ مُشَبَّهَةٌ عَلَى وَزْنِ «فَعِيلٍ»."
+            },
+            {
+                id: 14,
+                instruction: "مَيِّزْ بَيْنَ «صِيغَةِ الْمُبَالَغَةِ» وَ«الصِّفَةِ الْمُشَبَّهَةِ» فِي الْكَلِمَاتِ التَّالِيَةِ:",
+                questionArabic: "لِأَنَّ وَزْنَ «فَعِيلٍ» يَشْتَرِكُ بَيْنَ صِيغَةِ الْمُبَالَغَةِ وَالصِّفَةِ الْمُشَبَّهَةِ، أَيُّ كَلِمَةٍ مِمَّا يَلِي تُعَدُّ «صِيغَةَ مُبَالَغَةٍ» مُشْتَقَّةً مِنْ فِعْلٍ مُتَعَدٍّ لَا صِفَةً مُشَبَّهَةً؟",
+                options: [
+                    { label: "أ", text: "كَرِيمٌ (مِنَ الْفِعْلِ اللَّازِمِ: كَرُمَ)" },
+                    { label: "ب", text: "سَمِيعٌ (مِنَ الْفِعْلِ الْمُتَعَدِّي: سَمِعَ)" },
+                    { label: "ج", text: "شَرِيفٌ (مِنَ الْفِعْلِ اللَّازِمِ: شَرُفَ)" },
+                    { label: "د", text: "طَوِيلٌ (مِنَ الْفِعْلِ اللَّازِمِ: طَالَ)" },
+                    { label: "هـ", text: "جَمِيلٌ (مِنَ الْفِعْلِ اللَّازِمِ: جَمُلَ)" }
+                ],
+                correctIndex: 1, // ب: سَمِيعٌ
+                explanation: "يُفَرِّقُ الصَّرْفِيُّونَ بَيْنَ «فَعِيلٍ» صِيغَةِ الْمُبَالَغَةِ وَ«فَعِيلٍ» الصِّفَةِ الْمُشَبَّهَةِ بِأَنَّ <strong>صِيغَةَ الْمُبَالَغَةِ</strong> تُشْتَقُّ غَالِبًا مِنَ <strong>الْفِعْلِ الْمُتَعَدِّي</strong> (مِثْلُ: <em>سَمِعَ &larr; سَمِيعٌ، عَلِمَ &larr; عَلِيمٌ، رَحِمَ &larr; رَحِيمٌ</em>) لِتَدُلَّ عَلَى كَثْرَةِ وُقُوعِ الْحَدَثِ، بَيْنَمَا تُشْتَقُّ <strong>الصِّفَةُ الْمُشَبَّهَةُ</strong> مِنَ <strong>الْفِعْلِ اللَّازِمِ</strong> (مِثْلُ: <em>كَرُمَ &larr; كَرِيمٌ، شَرُفَ &larr; شَرِيفٌ، جَمُلَ &larr; جَمِيلٌ</em>) لِتَدُلَّ عَلَى الثُّبُوتِ وَالدَّوَامِ."
+            },
+            {
+                id: 15,
+                instruction: "حَدِّدِ الْإِعْرَابَ الصَّحِيحَ لِلْمَعْمُولِ بَعْدَ صِيغَةِ الْمُبَالَغَةِ الْعَامِلَةِ عَمَلَ فِعْلِهَا:",
+                questionArabic: "نَقُولُ: «الْمُؤْمِنُ كَتُومٌ أَسْرَارَ إِخْوَانِهِ». مَا إِعْرَابُ كَلِمَةِ «أَسْرَارَ» فِي هَذِهِ الْجُمْلَةِ؟",
+                options: [
+                    { label: "أ", text: "مَفْعُولٌ بِهِ لِصِيغَةِ الْمُبَالَغَةِ «كَتُومٌ» مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ" },
+                    { label: "ب", text: "خَبَرُ الْمُبْتَدَإِ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" },
+                    { label: "ج", text: "مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ" },
+                    { label: "د", text: "نَعْتٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ" },
+                    { label: "هـ", text: "فَاعِلٌ لِصِيغَةِ الْمُبَالَغَةِ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ" }
+                ],
+                correctIndex: 0, // أ
+                explanation: "تَعْمَلُ صِيغَةُ الْمُبَالَغَةِ عَمَلَ فِعْلِهَا الْمُتَعَدِّي بِشُرُوطِ إِعْمَالِ اسْمِ الْفَاعِلِ؛ فَكَلِمَةُ <strong>«كَتُومٌ»</strong> هُنَا مُنَوَّنَةٌ دَالَّةٌ عَلَى الْحَالِ أَوِ الِاسْتِقْبَالِ وَمُعْتَمِدَةٌ عَلَى مُبْتَدَإٍ (الْمُؤْمِنُ)، فَتَرْفَعُ فَاعِلًا مُسْتَتِرًا تَقْدِيرُهُ (هُوَ) وَتَنْصِبُ <strong>«أَسْرَارَ»</strong> عَلَى أَنَّهُ <strong>مَفْعُولٌ بِهِ لِصِيغَةِ الْمُبَالَغَةِ مَنْصُوبٌ بِالْفَتْحَةِ الظَّاهِرَةِ</strong> (بِتَقْدِيرِ: الْمُؤْمِنُ يَكْتُمُ أَسْرَارَ إِخْوَانِهِ)."
+            }
+        ];
+
+        // مصفوفة إجابات الطالب (null تعني سؤال متروك)
+        let userAnswers = new Array(quizData.length).fill(null);
+        let studentName = "";
+
+        // =========================================================================
+        // مَنْطِقُ التَّنَقُّلِ بَيْنَ الشَّاشَاتِ وَالتَّصْحِيحِ
+        // =========================================================================
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            studentName = nameInput ? nameInput : "طَالِبٌ جَامِعِيٌّ";
+
+            document.getElementById('quiz-student-display').textContent = studentName;
+            document.getElementById('header-student-name').textContent = studentName;
+
+            // التبديل بين الشاشات
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            // إظهار مؤشر التقدم العلوي
+            const headerProgress = document.getElementById('header-progress-box');
+            headerProgress.classList.remove('hidden');
+            headerProgress.classList.add('flex');
+
+            renderQuestions();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = "";
+
+            quizData.forEach((item, qIndex) => {
+                const card = document.createElement('div');
+                card.id = `question-card-${qIndex}`;
+                card.className = "bg-white rounded-2xl border border-[#E5E5DC] p-5 sm:p-7 shadow-sm transition-all";
+
+                let optionsHtml = "";
+                item.options.forEach((opt, optIndex) => {
+                    const isSelected = userAnswers[qIndex] === optIndex;
+                    optionsHtml += `
+                        <button 
+                            type="button"
+                            onclick="selectOption(${qIndex}, ${optIndex})"
+                            id="opt-${qIndex}-${optIndex}"
+                            class="option-card w-full text-right p-3.5 sm:p-4 rounded-xl border ${isSelected ? 'selected' : 'border-gray-200 bg-white'} flex items-center gap-3.5 cursor-pointer"
+                        >
+                            <span id="badge-${qIndex}-${optIndex}" class="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${isSelected ? 'bg-[#2B5434] text-white' : 'bg-[#F6F5F0] text-gray-700 border border-gray-200'}">
+                                ${opt.label}
+                            </span>
+                            <span class="arabic-text text-base sm:text-lg font-semibold text-gray-900 flex-1 leading-relaxed">
+                                ${opt.text}
+                            </span>
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-[#F2F2EC]">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg bg-[#E6EFE8] text-[#2B5434] text-xs sm:text-sm font-bold">
+                            السُّؤَالُ ${toArabicDigits(item.id)} مِنْ ${toArabicDigits(quizData.length)}
+                        </span>
+                        <span id="status-tag-${qIndex}" class="text-xs sm:text-sm font-bold ${userAnswers[qIndex] !== null ? 'text-[#2B5434]' : 'text-gray-400'}">
+                            ${userAnswers[qIndex] !== null ? '✓ تَمَّتِ الْإِجَابَةُ' : 'لَمْ يُجَبْ بَعْدُ'}
+                        </span>
+                    </div>
+
+                    <div class="mb-5">
+                        <p class="arabic-text text-sm sm:text-base font-semibold text-gray-600 mb-2">${item.instruction}</p>
+                        <div class="arabic-text text-lg sm:text-2xl font-bold text-[#143D22] bg-[#F9F9F6] p-4 sm:p-5 rounded-xl border border-[#ECECE4]">
+                            ${item.questionArabic}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3">
+                        ${optionsHtml}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(qIndex, optIndex) {
+            userAnswers[qIndex] = optIndex;
+            const totalOptions = quizData[qIndex].options.length;
+
+            for (let i = 0; i < totalOptions; i++) {
+                const btn = document.getElementById(`opt-${qIndex}-${i}`);
+                const badge = document.getElementById(`badge-${qIndex}-${i}`);
+                if (i === optIndex) {
+                    btn.classList.add('selected');
+                    btn.classList.remove('border-gray-200', 'bg-white');
+                    badge.className = "w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 bg-[#2B5434] text-white";
+                } else {
+                    btn.classList.remove('selected');
+                    btn.classList.add('border-gray-200', 'bg-white');
+                    badge.className = "w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 bg-[#F6F5F0] text-gray-700 border border-gray-200";
+                }
+            }
+
+            const statusTag = document.getElementById(`status-tag-${qIndex}`);
+            statusTag.textContent = "✓ تَمَّتِ الْإِجَابَةُ";
+            statusTag.className = "text-xs sm:text-sm font-bold text-[#2B5434]";
+
+            const card = document.getElementById(`question-card-${qIndex}`);
+            card.classList.remove('ring-2', 'ring-amber-400');
+
+            updateProgress();
+
+            if (!userAnswers.includes(null)) {
+                document.getElementById('validation-banner').classList.add('hidden');
+            }
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            document.getElementById('answered-count').textContent = toArabicDigits(answered);
+        }
+
+        function scrollToFirstUnanswered() {
+            const firstUnansweredIndex = userAnswers.findIndex(a => a === null);
+            if (firstUnansweredIndex !== -1) {
+                const targetCard = document.getElementById(`question-card-${firstUnansweredIndex}`);
+                targetCard.classList.add('ring-2', 'ring-amber-400');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function finishQuiz(forceSubmit) {
+            const unansweredCount = userAnswers.filter(a => a === null).length;
+
+            if (unansweredCount > 0 && !forceSubmit) {
+                const banner = document.getElementById('validation-banner');
+                const labelWord = unansweredCount === 1 ? "سُؤَالٌ وَاحِدٌ" : `${toArabicDigits(unansweredCount)} أَسْئِلَةٍ`;
+                document.getElementById('unanswered-count-text').textContent = labelWord;
+                banner.classList.remove('hidden');
+                banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            let correct = 0;
+            let wrong = 0;
+            let blank = 0;
+
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === null) {
+                    blank++;
+                } else if (userAnswers[idx] === q.correctIndex) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const score = Math.round((correct / quizData.length) * 100);
+
+            document.getElementById('result-student-name').textContent = studentName;
+            document.getElementById('score-value').textContent = toArabicDigits(score);
+            document.getElementById('correct-count').textContent = toArabicDigits(correct);
+            document.getElementById('wrong-count').textContent = toArabicDigits(wrong);
+            document.getElementById('blank-count').textContent = toArabicDigits(blank);
+
+            let feedback = "";
+            if (score >= 90) {
+                feedback = "مُمْتَازٌ جِدًّا! أَظْهَرْتَ إِتْقَانًا عَالِيًا لِأَبْوَابِ الْفِعْلِ الرُّبَاعِيِّ وَأَوْزَانِ صِيغَةِ الْمُبَالَغَةِ.";
+            } else if (score >= 70) {
+                feedback = "جَيِّدٌ جِدًّا! لَدَيْكَ فَهْمٌ مَتِينٌ لِلْقَوَاعِدِ الصَّرْفِيَّةِ، وَيُمْكِنُكَ مُرَاجَعَةُ الْأَخْطَاءِ فِي التَّحْلِيلِ أَدْنَاهُ.";
+            } else if (score >= 50) {
+                feedback = "مُسْتَوًى مُتَوَسِّطٌ. يُنْصَحُ بِمُرَاجَعَةِ مَصَادِرِ الرُّبَاعِيِّ الْمَزِيدِ وَشُرُوطِ صِيغَةِ الْمُبَالَغَةِ.";
+            } else {
+                feedback = "يَحْتَاجُ إِلَى مَزِيدٍ مِنَ التَّدْرِيبِ. اِقْرَأِ التَّحْلِيلَ الصَّرْفِيَّ لِكُلِّ سُؤَالٍ بِعِنَايَةٍ ثُمَّ أَعِدِ الِاخْتِبَارَ.";
+            }
+            document.getElementById('result-feedback-text').textContent = feedback;
+
+            renderReview();
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('header-progress-box').classList.add('hidden');
+            document.getElementById('header-progress-box').classList.remove('flex');
+            document.getElementById('result-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderReview() {
+            const container = document.getElementById('review-container');
+            container.innerHTML = "";
+
+            quizData.forEach((item, qIndex) => {
+                const userAns = userAnswers[qIndex];
+                const isCorrect = userAns === item.correctIndex;
+                const isBlank = userAns === null;
+
+                let statusBadge = "";
+                let cardBorder = "";
+
+                if (isCorrect) {
+                    statusBadge = `<span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800">✓ إِجَابَةٌ صَحِيحَةٌ</span>`;
+                    cardBorder = "border-emerald-200";
+                } else if (isBlank) {
+                    statusBadge = `<span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700">&bull; سُؤَالٌ مَتْرُوكٌ</span>`;
+                    cardBorder = "border-gray-200";
+                } else {
+                    statusBadge = `<span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-red-100 text-red-800">✕ إِجَابَةٌ خَاطِئَةٌ</span>`;
+                    cardBorder = "border-red-200";
+                }
+
+                let optionsReviewHtml = "";
+                item.options.forEach((opt, optIndex) => {
+                    const isThisCorrect = optIndex === item.correctIndex;
+                    const isThisUserSelected = optIndex === userAns;
+
+                    let optStyle = "border-gray-200 bg-white text-gray-700";
+                    let badgeStyle = "bg-gray-100 text-gray-600";
+                    let markerText = "";
+
+                    if (isThisCorrect) {
+                        optStyle = "border-emerald-500 bg-emerald-50/80 text-emerald-950 font-bold";
+                        badgeStyle = "bg-emerald-600 text-white";
+                        markerText = `<span class="text-xs font-bold text-emerald-700 shrink-0">(الْإِجَابَةُ الصَّحِيحَةُ)</span>`;
+                    } else if (isThisUserSelected && !isThisCorrect) {
+                        optStyle = "border-red-400 bg-red-50/80 text-red-950";
+                        badgeStyle = "bg-red-600 text-white";
+                        markerText = `<span class="text-xs font-bold text-red-700 shrink-0">(اخْتِيَارُكَ)</span>`;
+                    }
+
+                    optionsReviewHtml += `
+                        <div class="p-3.5 rounded-xl border ${optStyle} flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 ${badgeStyle}">
+                                    ${opt.label}
+                                </span>
+                                <span class="arabic-text text-base sm:text-lg leading-relaxed">${opt.text}</span>
+                            </div>
+                            ${markerText}
+                        </div>
+                    `;
+                });
+
+                const reviewCard = document.createElement('div');
+                reviewCard.className = `bg-white rounded-2xl border ${cardBorder} p-5 sm:p-7 shadow-sm`;
+                reviewCard.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-gray-100">
+                        <span class="text-xs sm:text-sm font-bold text-gray-500">السُّؤَالُ ${toArabicDigits(item.id)}</span>
+                        ${statusBadge}
+                    </div>
+
+                    <p class="arabic-text text-sm sm:text-base text-gray-500 mb-1.5">${item.instruction}</p>
+                    <p class="arabic-text text-lg sm:text-2xl font-bold text-gray-900 mb-4">${item.questionArabic}</p>
+
+                    <div class="grid grid-cols-1 gap-2.5 mb-5">
+                        ${optionsReviewHtml}
+                    </div>
+
+                    <!-- صندوق التحليل الصرفي -->
+                    <div class="bg-[#F6F8F6] border border-[#DCE6DE] rounded-xl p-4 sm:p-5">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#2B5434] mb-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <span>التَّحْلِيلُ الصَّرْفِيُّ:</span>
+                        </div>
+                        <p class="arabic-text text-sm sm:text-base text-gray-800 leading-relaxed">
+                            ${item.explanation}
+                        </p>
+                    </div>
+                `;
+
+                container.appendChild(reviewCard);
+            });
+        }
+
+        function confirmReturnHome() {
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function resetQuiz() {
+            closeConfirmModal();
+            userAnswers = new Array(quizData.length).fill(null);
+            document.getElementById('validation-banner').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('header-progress-box').classList.add('hidden');
+            document.getElementById('header-progress-box').classList.remove('flex');
+            document.getElementById('intro-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
